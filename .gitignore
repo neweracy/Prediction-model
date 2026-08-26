@@ -1,0 +1,54 @@
+# ─── Environment & Secrets ────────────────────────────────────────────────────
+.env
+venv/
+.venv/
+env/
+
+# ─── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+
+# ─── Jupyter ──────────────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ─── Data (keep .gitkeep, ignore large files) ────────────────────────────────
+data/*.pkl
+data/*.csv
+!data/.gitkeep
+*.pkl
+
+# ─── Models (keep .gitkeep, track model files for reproducibility) ────────────
+# NOTE: Model files ARE tracked in this repo for ease of use.
+# If models become too large, uncomment the lines below and use Git LFS.
+# models/*.joblib
+# models/*.pkl
+!models/.gitkeep
+
+# ─── IDE ──────────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ─── OS ───────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ─── Testing & CI ─────────────────────────────────────────────────────────────
+.pytest_cache/
+.hypothesis/
+.coverage
+htmlcov/
+.mypy_cache/
+.tox/
+
+# ─── Kiro ─────────────────────────────────────────────────────────────────────
+.kiro/
