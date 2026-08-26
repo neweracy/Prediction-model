@@ -23,11 +23,9 @@ data/*.csv
 !data/.gitkeep
 *.pkl
 
-# ─── Models (keep .gitkeep, track model files for reproducibility) ────────────
-# NOTE: Model files ARE tracked in this repo for ease of use.
-# If models become too large, uncomment the lines below and use Git LFS.
-# models/*.joblib
-# models/*.pkl
+# ─── Models (keep .gitkeep, track small model files) ─────────────────────────
+# Large models (>100MB) are excluded — regenerate by running the notebook.
+models/rf_model.joblib
 !models/.gitkeep
 
 # ─── IDE ──────────────────────────────────────────────────────────────────────
