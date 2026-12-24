@@ -59,12 +59,18 @@ This repository provides a complete, reproducible pipeline that predicts PBE-lev
 
 ## Benchmark Results
 
-| Model | R² | MAE (eV) | RMSE (eV) | Training Samples | Features |
-|-------|:--:|:--------:|:---------:|:----------------:|:--------:|
-| Random Forest | 0.89 | 0.36 | 0.56 | 15,537 | 132 (Magpie) |
-| **XGBoost** | **0.91** | **0.32** | **0.51** | **15,537** | **132 (Magpie)** |
+Held-out test set: 3,108 compounds (20% split) from 15,537 Materials Project compounds (12,429 for training), as printed by `bandgap_prediction.ipynb`.
+
+| Model | R² | MAE (eV) | RMSE (eV) | Features |
+|-------|:--:|:--------:|:---------:|:--------:|
+| Random Forest | 0.828 | 0.453 | 0.678 | 132 (Magpie) |
+| **XGBoost** | **0.851** | 0.455 | **0.631** | 132 (Magpie) |
+
+XGBoost leads on R² and RMSE. The two models tie on MAE.
 
 > **Note:** Band gaps are PBE-GGA values from the Materials Project, which systematically underestimate experimental gaps. Relative trends and ranking remain valid.
+
+> **Limitation:** The model uses chemical composition only, so it cannot tell polymorphs apart. Two structures with the same formula get the same prediction. Use it for fast first-pass screening, not for choosing between structures.
 
 ## Quick Start
 
@@ -125,7 +131,7 @@ python predict.py GaN ZnO CdTe Si3N4
 python predict.py --format json GaN ZnO
 ```
 
-**Example output:**
+**Example output (illustrative format only; run the command for real values):**
 
 ```
 Formula          Predicted Band Gap (eV)
@@ -217,7 +223,7 @@ To fully reproduce results from scratch:
 - [ ] Obtain a Materials Project API key
 - [ ] Run all cells in `bandgap_prediction.ipynb` sequentially
 - [ ] Verify `data/mp_bandgap_data.csv` contains ~15,500 rows
-- [ ] Confirm R² > 0.88 for Random Forest, > 0.90 for XGBoost
+- [ ] Confirm test-set R² is about 0.83 for Random Forest and about 0.85 for XGBoost
 - [ ] Check `figures/` directory contains 4 PNG files
 - [ ] Run `pytest tests/` to verify model properties
 
