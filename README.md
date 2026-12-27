@@ -8,8 +8,6 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Materials Project](https://img.shields.io/badge/data-Materials%20Project-orange.svg)](https://materialsproject.org/)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/neweracy/Prediction-model/blob/main/bandgap_prediction.ipynb)
-[![arXiv](https://img.shields.io/badge/arXiv-preprint-b31b1b.svg)](#citation)
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.XXXXXXX-blue.svg)](#citation)
 
 [Quick Start](#quick-start) · [CLI Usage](#cli--api-usage) · [Results](#benchmark-results) · [Contributing](#contributing) · [Citation](#citation)
 
